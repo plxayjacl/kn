@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1017">
+<title>Твоя игра. Твоя стратегия.</title>
+<style>
+:root{--wine:#351923;--wine2:#1d1017;--cream:#f2e9dc;--paper:#e7dac8;--champ:#c9a875;--muted:#d1c2b5;--ink:#21151a}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--wine2);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 44%,rgba(145,78,81,.25),transparent 42%),linear-gradient(115deg,#1c1016,#351923 55%,#201218);z-index:-2}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.11;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.wrap{width:min(1190px,calc(100% - 64px));margin:auto}
+header{height:88px;border-bottom:1px solid rgba(226,204,177,.17);display:flex;align-items:center}
+.brand{display:flex;align-items:center;gap:13px;color:#ead9c4;font-size:11px;font-weight:750;letter-spacing:.26em}
+.brand-mark{width:36px;height:36px;border:1px solid rgba(201,168,117,.75);border-radius:50%;display:grid;place-items:center;color:var(--champ);font:22px Georgia,serif;box-shadow:0 0 25px rgba(201,168,117,.1)}
+main{min-height:calc(100vh - 89px);display:grid;align-items:center;padding:68px 0 78px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:58px;align-items:center}
+.copy{padding:18px 0 18px 3px}
+.kicker{display:flex;align-items:center;gap:14px;color:var(--champ);font-size:10px;letter-spacing:.28em;font-weight:750;text-transform:uppercase;margin-bottom:31px}
+.kicker:before{content:"";height:1px;width:39px;background:var(--champ)}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(48px,6vw,82px);line-height:.99;letter-spacing:-.055em;margin:0 0 30px;color:#f5ecdf}
+h1 em{font-style:normal;color:var(--champ)}
+.intro{font-size:clamp(16px,1.5vw,19px);line-height:1.8;color:#d7c8bc;max-width:520px;margin:0 0 37px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:60px;padding:0 29px;background:linear-gradient(135deg,#d7bb8c,#b58e5b);color:#26171b;text-decoration:none;border-radius:3px;font-size:11px;letter-spacing:.16em;font-weight:850;box-shadow:0 12px 34px rgba(0,0,0,.25);transition:transform .2s,filter .2s}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.cta svg{width:17px;height:17px}
+.signature{margin-top:25px;color:#c1ad9c;font-family:Georgia,serif;font-style:italic;font-size:15px}
+.art{min-height:570px;position:relative;display:grid;place-items:center}
+.art:before{content:"";position:absolute;width:85%;height:82%;border:1px solid rgba(201,168,117,.22);transform:rotate(-7deg);border-radius:48% 48% 5% 5%;filter:drop-shadow(0 20px 60px rgba(0,0,0,.2))}
+.art:after{content:"";position:absolute;width:72%;height:70%;border:1px solid rgba(201,168,117,.12);transform:rotate(8deg);border-radius:48% 48% 5% 5%}
+.scene{position:relative;width:min(480px,100%);height:510px;overflow:hidden;border:1px solid rgba(224,196,157,.32);background:linear-gradient(155deg,#56303a 0%,#301923 48%,#170f15 100%);box-shadow:0 38px 100px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.12);z-index:1}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 52% 26%,rgba(229,194,145,.2),transparent 38%),linear-gradient(125deg,transparent 40%,rgba(0,0,0,.24));}
+.arch{position:absolute;inset:34px;border:1px solid rgba(220,190,150,.22)}
+.arch:before,.arch:after{content:"";position:absolute;top:0;bottom:0;width:1px;background:rgba(220,190,150,.15)}
+.arch:before{left:22%}.arch:after{right:22%}
+.spot{position:absolute;width:300px;height:300px;left:50%;top:2%;transform:translateX(-50%);background:radial-gradient(circle,rgba(245,220,183,.22),transparent 68%);filter:blur(8px)}
+.table{position:absolute;width:108%;height:49%;left:-4%;bottom:8%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#633d43 0%,#44262f 58%,#24151d 76%);border:13px solid #8d6b53;box-shadow:0 24px 35px rgba(0,0,0,.52),inset 0 0 0 2px rgba(235,206,167,.35),inset 0 0 45px rgba(0,0,0,.5)}
+.table:after{content:"";position:absolute;inset:13px;border:1px solid rgba(230,201,163,.24);border-radius:50%}
+.card{position:absolute;z-index:3;width:112px;height:164px;left:calc(50% - 56px);top:28%;border-radius:7px;background:linear-gradient(145deg,#fffaf0,#e5d9c9);box-shadow:0 22px 36px rgba(0,0,0,.42),inset 0 0 0 1px rgba(91,58,47,.16);transform:rotate(-9deg);color:#241820;padding:12px 13px;font-family:Georgia,serif}
+.card:before{content:"A";font-size:29px;line-height:1;display:block}
+.card:after{content:"♠";position:absolute;inset:0;display:grid;place-items:center;font-size:67px}
+.card.second{left:calc(50% - 2px);top:30%;transform:rotate(9deg);z-index:2}
+.chip{position:absolute;z-index:4;width:57px;height:57px;border-radius:50%;border:7px dashed #d0b184;background:radial-gradient(circle,#52303a 0 45%,#2b1921 47%);box-shadow:0 12px 20px rgba(0,0,0,.4)}
+.chip.a{left:17%;bottom:27%}.chip.b{right:17%;bottom:24%;transform:scale(.82)}
+.scene-label{position:absolute;z-index:5;left:11%;top:10%;font-size:9px;letter-spacing:.3em;color:#d6b98e}
+.scene-label b{display:block;margin-top:9px;font:italic 18px Georgia,serif;letter-spacing:.05em;color:#f1e3d0}
+.bottom-rule{position:absolute;z-index:5;left:11%;right:11%;bottom:9%;height:1px;background:linear-gradient(90deg,rgba(211,178,132,.65),transparent)}
+@media(max-width:850px){.wrap{width:min(100% - 40px,620px)}header{height:74px}.hero{grid-template-columns:1fr;gap:24px}.art{grid-row:2;min-height:470px}.scene{height:430px;width:min(410px,100%)}main{padding:50px 0 60px}h1{font-size:clamp(48px,10vw,72px)}}
+@media(max-width:440px){.wrap{width:calc(100% - 32px)}.art{min-height:390px}.scene{height:360px}.card{transform:scale(.82) rotate(-9deg);transform-origin:center}.card.second{transform:scale(.82) rotate(9deg)}.cta{width:100%}.signature{font-size:14px}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2704938816591826');fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="noise"></div>
+<header><div class="wrap"><div class="brand"><span class="brand-mark">♠</span><span>POKER · STRATEGY · PLAY</span></div></div></header>
+<main><div class="wrap hero">
+<section class="copy">
+<div class="kicker">ТВОЙ СЛЕДУЮЩИЙ ХОД</div>
+<h1>ТВОЯ ИГРА.<br><em>ТВОЯ СТРАТЕГИЯ.</em></h1>
+<p class="intro">Открой для себя онлайн-покер в современном формате. Продумывай решения, развивай собственный стиль и наслаждайся классическим Texas Hold’em.</p>
+<a class="cta" id="playButton" href="https://t.me/+dm8CamG_BfljODEy" target="_blank" rel="noopener noreferrer">НАЧАТЬ ИГРУ
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="signature">Классический покер. Современный формат. Твои решения.</div>
+</section>
+<div class="art" aria-hidden="true"><div class="scene"><div class="spot"></div><div class="arch"></div><div class="scene-label">THE ART OF POKER<b>A GAME OF DECISIONS</b></div><div class="table"></div><div class="card"></div><div class="card second"></div><div class="chip a"></div><div class="chip b"></div><div class="bottom-rule"></div></div></div>
+</div></main>
+<script>
+document.getElementById('playButton').addEventListener('click',function(){if(typeof fbq==='function')fbq('track','Lead')});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2704938816591826&ev=PageView&noscript=1" alt=""></noscript>
+</body></html>
